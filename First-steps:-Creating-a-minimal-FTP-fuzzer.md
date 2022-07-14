@@ -1,5 +1,3 @@
-TODO: links to items
-
 # Creating a minimal FTP fuzzer
 This page introduces you to all important components in `butterfly` by building a minimal, blackbox FTP fuzzer that we could already use to fuzz some targets.
 
@@ -303,6 +301,3 @@ and plugging them together with butterfly and LibAFL components.
 
 The full source code for our fuzzer can be found
 in the [examples folder](https://github.com/fkie-cad/butterfly/tree/main/examples/minimal_ftp_fuzzer).
-
---- 
-TODO: previous, next
