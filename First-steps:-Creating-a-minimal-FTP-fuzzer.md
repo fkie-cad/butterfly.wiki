@@ -302,7 +302,7 @@ In this tutorial we have seen how we can build a simple blackbox FTP fuzzer from
 and plugging them together with butterfly and LibAFL components.
 
 The full source code for our fuzzer can be found
-in the [examples folder](TODO: link to example).
+in the [examples folder](https://github.com/fkie-cad/butterfly/tree/main/examples/minimal_ftp_fuzzer).
 
 --- 
 TODO: previous, next
