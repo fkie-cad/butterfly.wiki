@@ -246,7 +246,7 @@ Other mutators only work on packets that implement `HasBytesVec`.
 
 ## Loading inputs
 Experienced LibAFL users may have noticed that something is missing in the `main()` function. We are never loading inputs from a corpus into the queue.      
-butterfly supports loading pcaps, which is discussed in [this wiki entry](TODO: link to entry) but for now we want to keep it as simple as possible, so we generate one initial input from scratch and load it manually:
+butterfly supports loading pcaps, which is discussed in [this wiki entry](https://github.com/fkie-cad/butterfly/wiki/Loading-inputs-from-PCAP-files) but for now we want to keep it as simple as possible, so we generate one initial input from scratch and load it manually:
 
 ```rust
 let example_input = FTPInput {
