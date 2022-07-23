@@ -69,7 +69,7 @@ This tells LibAFL that the struct is a fuzz input.
 ```rust
 impl Input for FTPInput {
     fn generate_name(&self, idx: usize) -> String {
-        // generally bad but for this example ok
+        // generally bad idea but for this example ok
         format!("ftpinput-{}", idx)
     }
 }
@@ -217,7 +217,7 @@ This creates a monitor similar to `SimpleMonitor` that prints fuzzing stats to s
 ```rust
 let state_observer = StateObserver::<u32>::new("state");
 ```
-The most important component in stateful fuzzing:  `StateObserver` is responsible for building the state-graph. The states can be of any type that implements `Ord`. Most prominent are integer types or outputs of hash functions `[u8; N]`. Make sure to always give the concrete type when instantiating a `StateObserver` because the rust compiler may have trouble infering it automatically. In our example states are FTP response codes that are represented by `u32`'s.
+The most important component in stateful fuzzing:  `StateObserver` is responsible for building the state-graph. The states can be of any type that implements `Ord`. Most prominent are integer types or outputs of hash functions `[u8; N]`. Make sure to always give the concrete type when instantiating a `StateObserver` because the rust compiler may have trouble infering it automatically. In our example states are FTP response codes that are represented by `u32`s.
 
 ### Feedback
 ```rust
@@ -239,12 +239,12 @@ tuple_list!(
     PacketDuplicateMutator::new(16)
 )
 ```
-These are some of the mutators offered by butterfly. Most notably these mutators work on any packet type.
-Other mutators only work on packets that implement `HasBytesVec`.
+These are butterflys most basic mutators. They simply shuffle the packets around
+without modifying their contents. To use mutators that actually modify the contents see [Enabling more complex mutations](https://github.com/fkie-cad/butterfly/wiki/Enabling-more-complex-mutations).
 
 ## Loading inputs
 Experienced LibAFL users may have noticed that something is missing in the `main()` function. We are never loading inputs from a corpus into the queue.      
-butterfly supports loading pcaps, which is discussed in [this wiki entry](https://github.com/fkie-cad/butterfly/wiki/Loading-inputs-from-PCAP-files) but for now we want to keep it as simple as possible, so we generate one initial input from scratch and load it manually:
+butterfly supports loading pcaps, which is discussed in [Loading inputs from pcap files](https://github.com/fkie-cad/butterfly/wiki/Loading-inputs-from-pcap-files) but for now we want to keep it as simple as possible, so we generate one initial input from scratch and load it manually:
 
 ```rust
 let example_input = FTPInput {
